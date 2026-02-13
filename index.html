@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour ma princesse Sabrinah</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle at top, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+    h1 {
+      color: #b30059;
+      text-shadow: 2px 2px #fff;
+      margin-bottom: 10px;
+    }
+    h2 {
+      color: #660033;
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .envelope {
+      position: relative;
+      width: 320px;
+      height: 200px;
+      background: #fff;
+      border: 2px solid #b30059;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.5s;
+      z-index: 1;
+    }
+    .envelope:hover {
+      transform: scale(1.05);
+    }
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 160px solid transparent;
+      border-right: 160px solid transparent;
+      border-bottom: 100px solid #b30059;
+      transition: transform 1s;
+      transform-origin: top;
+    }
+    .letter {
+      position: absolute;
+      top: 200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      background: #fff;
+      padding: 30px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+      border-radius: 6px;
+      font-size: 18px;
+      line-height: 1.8;
+      color: #333;
+      font-style: italic;
+      transition: top 1.5s ease, opacity 1s ease;
+      z-index: 2;
+      opacity: 0; /* invisible au début */
+    }
+    .letter h3 {
+      color: #b30059;
+      margin-bottom: 15px;
+      font-family: 'Cursive', sans-serif;
+      font-size: 22px;
+    }
+    .open .flap {
+      transform: rotateX(180deg);
+    }
+    .open .letter {
+      top: -320px; /* sort au-dessus */
+      opacity: 1;  /* devient visible */
+    }
+    .address {
+      position: absolute;
+      bottom: 5px;
+      right: 10px;
+      font-size: 13px;
+      color: #b30059;
+      font-style: italic;
+      transition: opacity 1s;
+    }
+    .open .address {
+      opacity: 0;
+    }
+    /* Animation des cœurs */
+    .heart {
+      position: fixed;
+      top: -10px;
+      color: red;
+      font-size: 20px;
+      animation: fall 6s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+    audio {
+      display: none; /* caché mais jouera automatiquement */
+    }
+    @media (max-width: 600px) {
+      .envelope {
+        width: 260px;
+        height: 160px;
+      }
+      .flap {
+        border-left: 130px solid transparent;
+        border-right: 130px solid transparent;
+        border-bottom: 80px solid #b30059;
+      }
+      .letter {
+        width: 240px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>💖 Pour ma princesse Sabrinah 💖</h1>
+  <h2>Qui t’a dit que tu n’aurais pas de lettre ?</h2>
+
+  <div class="envelope" id="envelope">
+    <div class="flap"></div>
+    <div class="letter">
+      <h3>Poème pour toi</h3>
+      <p>
+        Dans le ciel, ton nom est étoile,<br>
+        Dans mon cœur, tu es la toile.<br>
+        Chaque souffle chante ton parfum,<br>
+        Chaque instant devient un matin.<br><br>
+        Sabrinah, mon doux secret,<br>
+        Mon horizon, mon tendre reflet.<br><br>
+        Joyeuse Saint-Valentin 💕
+      </p>
+    </div>
+    <div class="address">À : Ma princesse Sabrinah</div>
+  </div>
+
+  <!-- Chanson romantique jouée directement -->
+  <audio id="song" loop>
+    <source src="Calum Scott - You Are The Reason (Lyrics)(M4A_128K).m4a" type="audio/mpeg">
+    Votre navigateur ne supporte pas l'audio.
+  </audio>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const song = document.getElementById('song');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      if (envelope.classList.contains('open')) {
+        song.play(); // démarre la chanson automatiquement
+      } else {
+        song.pause(); // arrête la chanson quand l'enveloppe se referme
+        song.currentTime = 0; // remet au début
+      }
+    });
+
+    // Génération de cœurs qui tombent
+    function createHeart() {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * window.innerWidth + 'px';
+      heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 700);
+  </script>
+</body>
+</html>
